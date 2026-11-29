@@ -144,6 +144,7 @@ function collect_Wheat(event){
             this.parentNode.style.backgroundImage="url(/mergeAlbertAbhinoor/ActualDrawings/plotfert.png)"
         else if (parseInt(this.parentNode.dataset.watered)>0 && parseInt(this.parentNode.dataset.fertilized)<=0)
             this.parentNode.style.backgroundImage="url(/mergeAlbertAbhinoor/ActualDrawings/plotwet.png)"
+        play_requested(collect);
         this.parentNode.removeChild(this);
     }
 }
