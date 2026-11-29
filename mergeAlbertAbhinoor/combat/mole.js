@@ -34,8 +34,7 @@ function setGame() {
         let tile = document.createElement("div");
         tile.id = i.toString();
         tile.addEventListener("click", selectTile);
-        tile.addEventListener("click",plantWheat);
-        tile.addEventListener("click",water_tile);
+        tile.addEventListener("click",item_on_tile);
 
         //this is how i think we should store how many more times the tile will stay watered/fertilized/etc
         //dataset basically makes a custom tag in each element that we can use however we want. you can check it out with inspect in the web-page

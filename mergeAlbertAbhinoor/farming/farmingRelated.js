@@ -64,24 +64,26 @@ document.querySelector("#pesticideitem button").addEventListener("click", () => 
     }
     document.body.classList.toggle("pesticide-cursor", pesticideSelected);
 });
+    // made the planting, watering, fertilizing all in one funtion... i dont know if that is better? i at least think its better to have only one event listener rather than 4
+function item_on_tile(){
 
-
-function water_tile(){
-    if(!waterSelected || parseInt(document.getElementById("money").innerHTML)<10) return;
-    money.innerHTML=`${parseInt(money.innerHTML)-10}`+"$";
-    this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`
-    this.dataset.watered="3";
-}
-
-function logging(value){
-    console.log("Whatever you are trying to do worked!!"+`${value}`)
-}
-
-
-function plantWheat(){
-    if (!seedSelected || parseInt(document.getElementById("money").innerHTML)<15) return; //added the money interaction
-    // the plant object is actually created, it starts off as being the seeds(wheat_stages[0])
-    money.innerHTML=`${parseInt(money.innerHTML)-15}`+"$";
+    if(waterSelected){
+        if(parseInt(document.getElementById("money").innerHTML)>=10){
+            money.innerHTML=`${parseInt(money.innerHTML)-10}`+"$";
+            this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`
+            this.dataset.watered="3";
+        }
+    }
+    else if(fertilizerSelected){
+        if(parseInt(document.getElementById("money").innerHTML)>=15){
+            money.innerHTML=`${parseInt(money.innerHTML)-15}`+"$";
+            this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotFert.png")`
+            this.dataset.fertilized="3";
+        }
+    }
+    else if(seedSelected){
+        if(parseInt(document.getElementById("money").innerHTML)>=15){
+            money.innerHTML=`${parseInt(money.innerHTML)-15}`+"$";
 
     if(!this.querySelector(".wheat")){
     let plant = document.createElement("img");
@@ -93,7 +95,7 @@ function plantWheat(){
 
     // this is how the plant grows. the interval stops after it reaches the maximum stage.
     var duration = 2000;
-    if(this.style.backgroundImage == `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`)
+    if(this.dataset.watered>"0")
         {
         var growing_interval = setInterval(()=>{
         if(plant.id<="4")
@@ -115,17 +117,33 @@ function plantWheat(){
         }, duration); //wheat growth time i changed to total 10 sec to test mole eat wheat code
         }
     }
+        }
+    }
+    else return;
+
+    // changes the sprite for if the plot is watered and fertilized
+    if(this.dataset.watered>"0" && this.dataset.fertilized>"0")
+        this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotAll.png")`
 }
 
 function collect_Wheat(event){
     event.stopPropagation();
-    if (hammerSelected || seedSelected) return; // added Only harvest when hammer or seed are not selected.
+    if (hammerSelected || seedSelected || fertilizerSelected || pesticideSelected || waterSelected) return; // can harvest only when you have nothing in hand
 
     if(this.id=="5"){
-        money.innerHTML=`${parseInt(money.innerHTML)+25}`+"$";
+        if(this.parentNode.dataset.fertilized>"0"){
+            money.innerHTML=`${parseInt(money.innerHTML)+25*1.6}`+"$";
+            this.parentNode.dataset.fertilized= (parseInt(this.parentNode.dataset.fertilized)-1);
+        }
+        else money.innerHTML=`${parseInt(money.innerHTML)+25}`+"$";
         this.parentNode.dataset.watered=(parseInt(this.parentNode.dataset.watered)-1);
-        if(parseInt(this.parentNode.dataset.watered)==0)
+
+        if(parseInt(this.parentNode.dataset.watered)==0 && parseInt(this.parentNode.dataset.fertilized)==0)
             this.parentNode.style.backgroundImage="url(/mergeAlbertAbhinoor/ActualDrawings/plotDry.png)"
+        else if (parseInt(this.parentNode.dataset.watered)<=0 && parseInt(this.parentNode.dataset.fertilized)>0)
+            this.parentNode.style.backgroundImage="url(/mergeAlbertAbhinoor/ActualDrawings/plotfert.png)"
+        else if (parseInt(this.parentNode.dataset.watered)>0 && parseInt(this.parentNode.dataset.fertilized)<=0)
+            this.parentNode.style.backgroundImage="url(/mergeAlbertAbhinoor/ActualDrawings/plotwet.png)"
         this.parentNode.removeChild(this);
     }
 }
