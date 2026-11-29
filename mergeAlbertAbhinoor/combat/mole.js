@@ -15,6 +15,7 @@ function setGame() {
         tile.id = i.toString();
         tile.addEventListener("click", selectTile);
         tile.addEventListener("click",plantWheat);
+        tile.addEventListener("click",water_tile);
         document.getElementById("board").appendChild(tile);
     }
     // setInterval(setMole, 1000); // 1000 miliseconds = 1 second, every 1 second call setMole

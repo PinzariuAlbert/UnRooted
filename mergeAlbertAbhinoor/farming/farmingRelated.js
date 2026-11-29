@@ -33,3 +33,7 @@ function collect_Wheat(){
         this.parentNode.removeChild(this);
     }
 }
+
+function water_tile(){
+    this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`
+}
