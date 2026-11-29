@@ -12,7 +12,13 @@ document.querySelector("#hammeritem button").addEventListener("click", () => {
     hammerSelected = !hammerSelected;
     if (hammerSelected) {
         seedSelected = false;
+        fertilizerSelected = false;
+        pesticideSelected = false;
+        waterSelected = false;
         document.body.classList.remove("seed-cursor");
+        document.body.classList.remove("water-cursor");
+        document.body.classList.remove("pesticide-cursor");
+        document.body.classList.remove("fertilizer-cursor");
     }
     document.body.classList.toggle("hammer-cursor", hammerSelected);
 });

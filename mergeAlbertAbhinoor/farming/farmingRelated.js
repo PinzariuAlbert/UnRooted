@@ -2,6 +2,8 @@ const wheat_stages = ["/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat1.png", "/
 const money = document.getElementById("money");
 let seedSelected = false;
 let waterSelected = false;
+let fertilizerSelected = false;
+let pesticideSelected = false;
 
 //seed button added
 document.querySelector("#seed button").addEventListener("click", () => {
@@ -9,21 +11,58 @@ document.querySelector("#seed button").addEventListener("click", () => {
     if (seedSelected) {
         hammerSelected = false;
         waterSelected = false;
+        pesticideSelected=false;
+        fertilizerSelected=false;
         document.body.classList.remove("hammer-cursor");
         document.body.classList.remove("water-cursor");
+        document.body.classList.remove("fertilizer-cursor");
+        document.body.classList.remove("pesticide-cursor");
     }
     document.body.classList.toggle("seed-cursor", seedSelected);
 });
-//water button added (ty for the code!)
+//water and other buttons button added (ty for the code!)
+//   we need to make a function with all of these or something.. this is not optimal at all, my bad *crying emoji*
 document.querySelector("#wateritem button").addEventListener("click", () => {
     waterSelected = !waterSelected;
     if (waterSelected) {
         hammerSelected = false;
         seedSelected=false;
+        pesticideSelected=false;
+        fertilizerSelected=false;
         document.body.classList.remove("hammer-cursor");
         document.body.classList.remove("seed-cursor");
+        document.body.classList.remove("fertilizer-cursor");
+        document.body.classList.remove("pesticide-cursor");
     }
     document.body.classList.toggle("water-cursor", waterSelected);
+});
+document.querySelector("#fertilizeritem button").addEventListener("click", () => {
+    fertilizerSelected = !fertilizerSelected;
+    if (fertilizerSelected) {
+        hammerSelected = false;
+        seedSelected=false;
+        pesticideSelected=false;
+        waterSelected=false;
+        document.body.classList.remove("hammer-cursor");
+        document.body.classList.remove("seed-cursor");
+        document.body.classList.remove("water-cursor");
+        document.body.classList.remove("pesticide-cursor");
+    }
+    document.body.classList.toggle("fertilizer-cursor", fertilizerSelected);
+});
+document.querySelector("#pesticideitem button").addEventListener("click", () => {
+    pesticideSelected = !pesticideSelected;
+    if (pesticideSelected) {
+        hammerSelected = false;
+        seedSelected=false;
+        fertilizerSelected=false;
+        waterSelected=false;
+        document.body.classList.remove("hammer-cursor");
+        document.body.classList.remove("seed-cursor");
+        document.body.classList.remove("water-cursor");
+        document.body.classList.remove("fertilizer-cursor");
+    }
+    document.body.classList.toggle("pesticide-cursor", pesticideSelected);
 });
 
 
