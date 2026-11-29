@@ -66,3 +66,12 @@ body {
 .seed-cursor {
     cursor: url("/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat1.png") 16 16, pointer;
 }
+.water-cursor {
+    cursor: url("/mergeAlbertAbhinoor/ActualDrawings/wateringCan.png") 16 16, pointer;
+}
+.fertilizer-cursor {
+    cursor: url("/mergeAlbertAbhinoor/ActualDrawings/fertilizer3.png") 16 16, pointer;
+}
+.pesticide-cursor {
+    cursor: url("/mergeAlbertAbhinoor/ActualDrawings/pesticide.png") 16 16, pointer;
+}
