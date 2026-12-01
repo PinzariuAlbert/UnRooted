@@ -45,6 +45,16 @@
     border: none;
     outline: none;
 }
+#growing_bar{
+    position: absolute;
+    top: 33%;
+    left: 12%;
+    height: 34%;
+    width: 0%;
+    max-width: 80%;
+    background-color: #cbc42e;
+    z-index: 2;
+}
  /* -------------------------ITEMS/SHOP--------------------- */
 #items{
     position: absolute;

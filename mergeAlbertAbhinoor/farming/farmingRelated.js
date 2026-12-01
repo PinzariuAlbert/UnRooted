@@ -1,5 +1,6 @@
 const wheat_stages = ["/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat1.png", "/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat2.png","/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat3.png", "/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat4.png", "/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat5.png"];
 const money = document.getElementById("money");
+const money_bar = document.getElementById("growing_bar");
 let seedSelected = false;
 let waterSelected = false;
 let fertilizerSelected = false;
@@ -64,26 +65,29 @@ document.querySelector("#pesticideitem button").addEventListener("click", () => 
     }
     document.body.classList.toggle("pesticide-cursor", pesticideSelected);
 });
+function changeMoney(value){
+    money.innerHTML=`${parseInt(money.innerHTML)+value}`+"$";
+    money_bar.style.width = parseInt(money.innerHTML)/100 + "%";
+}
     // made the planting, watering, fertilizing all in one funtion... i dont know if that is better? i at least think its better to have only one event listener rather than 4
 function item_on_tile(){
-
     if(waterSelected){
         if(parseInt(document.getElementById("money").innerHTML)>=10){
-            money.innerHTML=`${parseInt(money.innerHTML)-10}`+"$";
+            changeMoney(-10)
             this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`
             this.dataset.watered="3";
         }
     }
     else if(fertilizerSelected){
         if(parseInt(document.getElementById("money").innerHTML)>=15){
-            money.innerHTML=`${parseInt(money.innerHTML)-15}`+"$";
+            changeMoney(-15);
             this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotFert.png")`
             this.dataset.fertilized="3";
         }
     }
     else if(seedSelected){
         if(parseInt(document.getElementById("money").innerHTML)>=15){
-            money.innerHTML=`${parseInt(money.innerHTML)-15}`+"$";
+            changeMoney(-15);
 
     if(!this.querySelector(".wheat")){
     let plant = document.createElement("img");
@@ -132,10 +136,11 @@ function collect_Wheat(event){
 
     if(this.id=="5"){
         if(this.parentNode.dataset.fertilized>"0"){
-            money.innerHTML=`${parseInt(money.innerHTML)+25*1.6}`+"$";
+            //money.innerHTML=`${parseInt(money.innerHTML)+25*1.6}`+"$";
+            changeMoney(25*1.6);
             this.parentNode.dataset.fertilized= (parseInt(this.parentNode.dataset.fertilized)-1);
         }
-        else money.innerHTML=`${parseInt(money.innerHTML)+25}`+"$";
+        else changeMoney(25);
         this.parentNode.dataset.watered=(parseInt(this.parentNode.dataset.watered)-1);
 
         if(parseInt(this.parentNode.dataset.watered)==0 && parseInt(this.parentNode.dataset.fertilized)==0)
