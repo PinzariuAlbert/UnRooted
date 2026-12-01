@@ -28,7 +28,23 @@
     font-size: 60px;
     transform: translateY(-13%);
 }
+.money_progress{
+    position: absolute;
+    top: 15%;
+    left: 1%;
+    width: clamp(26vw, 1vw, 700px);
+    aspect-ratio: 8/1;
+    background-size: 100% 100%;
+    background-image: url("/mergeAlbertAbhinoor/ActualDrawings/moneyBar.png");
+    background-color: transparent;
+    background-repeat: no-repeat;
 
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor; 
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}
  /* -------------------------ITEMS/SHOP--------------------- */
 #items{
     position: absolute;
