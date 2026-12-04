@@ -11,4 +11,4 @@ def fix_old_paths(filename):
     return send_from_directory('.', filename)
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5500, use_reloader=True)
+    app.run(debug=True)
