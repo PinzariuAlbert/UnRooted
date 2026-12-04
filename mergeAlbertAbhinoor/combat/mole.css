@@ -23,15 +23,13 @@ body {
 
 #board div {
     /* board = 540 x 540, divide into 3x3 tiles --> 180 x 180 per div */
-    padding-top: 40px;
-    padding-left: 30px;
-    padding-right: 30px;
-    padding-bottom: 40px;
+    
     position: relative;
     width: 180px; 
     height: 180px;
     background-image: url("/mergeAlbertAbhinoor/ActualDrawings/plotDry.png");
     background-size: cover;
+    background-repeat: no-repeat;
 
     image-rendering: crisp-edges;
     -ms-interpolation-mode: nearest-neighbor; 
