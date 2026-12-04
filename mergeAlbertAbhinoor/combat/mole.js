@@ -120,7 +120,7 @@ function mole2heart() {
         currMole2Tile = null;
     }
     let mole2 = document.createElement("img");
-    mole2.src = "/mergeAlbertAbhinoor/ActualDrawings/mole2heart.png";
+    mole2.src = "/mergeAlbertAbhinoor/ActualDrawings/mole-helmet.png";
     mole2.className = "mole";
 
     let num = getRandomTile();
