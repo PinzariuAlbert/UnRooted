@@ -81,6 +81,7 @@ function item_on_tile(){
             changeMoney(-10)
             this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotWet.png")`
             this.dataset.watered="3";
+            play_requested(use);
         }
     }
     else if(fertilizerSelected){
@@ -88,11 +89,13 @@ function item_on_tile(){
             changeMoney(-15);
             this.style.backgroundImage = `url("/mergeAlbertAbhinoor/ActualDrawings/plotFert.png")`
             this.dataset.fertilized="3";
+            play_requested(use);
         }
     }
     else if(seedSelected){
         if(parseInt(document.getElementById("money").innerHTML)>=15){
             changeMoney(-15);
+            play_requested(use);
 
     if(!this.querySelector(".wheat")){
     let plant = document.createElement("img");

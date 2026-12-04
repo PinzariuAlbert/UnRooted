@@ -57,6 +57,7 @@ function eatwheat(tile, moleElement) {
             let wheat = tile.querySelector('.wheat');
             if (wheat) {
                 wheat.remove();
+                play_requested(kill);
             }
         }
         
