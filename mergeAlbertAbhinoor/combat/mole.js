@@ -139,7 +139,7 @@ function mole5heart() {
         currMole5Tile = null;
     }
     let mole5 =document.createElement("img")
-    mole5.src ="/mergeAlbertAbhinoor/ActualDrawings/mole5heart.png"
+    mole5.src ="/mergeAlbertAbhinoor/ActualDrawings/mole5hp.png"
     mole5.className = "mole";
 
     let num = getRandomTile();
