@@ -67,7 +67,12 @@ document.querySelector("#pesticideitem button").addEventListener("click", () => 
 });
 function changeMoney(value){
     money.innerHTML=`${parseInt(money.innerHTML)+value}`+"$";
-    money_bar.style.width = parseInt(money.innerHTML)/100 + "%";
+    if(parseInt(money.innerHTML)>=10000){
+        endingShow();
+    }
+    else{
+        money_bar.style.width = parseInt(money.innerHTML)/100 + "%";
+    }
 }
     // made the planting, watering, fertilizing all in one funtion... i dont know if that is better? i at least think its better to have only one event listener rather than 4
 function item_on_tile(){

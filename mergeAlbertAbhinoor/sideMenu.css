@@ -171,3 +171,32 @@
 #arrow:hover, #items button:hover, .optionButton:hover{
     filter: brightness(0.8);
 }
+/* ---------------------------------------------------ENDING------------------------------------------------ */
+#ending{
+    position: absolute;
+    width: clamp(44%, 100%, 12px);
+    aspect-ratio: 1.1 / 1;
+
+    background-image: url("/mergeAlbertAbhinoor/ActualDrawings/endingBoard.png");
+    height: fit-content;
+    background-size: 100% 100%;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor; 
+    box-sizing: border-box;
+
+    z-index: 3;
+    /* top: -150%; */
+    transform: translateY(-150%) translateX(60%);
+    transition: transform 0.4s ease;
+    /* display: none;*/
+
+    display: flex;
+    justify-content: center;
+
+    align-items: flex-end;
+    
+    padding-bottom: 5%;
+}
+#ending .optionButton {
+    width: 900px;
+}

@@ -1,10 +1,9 @@
 const menu = document.getElementById("menu");
 const arrow = document.getElementById("arrow");
+const ending = document.getElementById("ending");
+const stay = document.getElementById("staybutton");
 let menuOpen = false;
-
-// var follower = document.getElementById("follower");
-// follower.addEventListener('pointermove', moveObject);
-
+let endingOpen = false;
 function openAnclose(){
     if(menuOpen){
         menu.style.transform = "translateX(-90%)";
@@ -18,3 +17,14 @@ function openAnclose(){
     }
 }
 arrow.addEventListener("click", openAnclose/*stop forgetting to not add ()*/);
+function endingShow(){
+    if(endingOpen){
+        ending.style.transform = "translateY(-150%) translateX(60%)";
+        endingOpen=false;
+    }
+    else{
+        ending.style.transform = "translateY(-28%) translateX(60%)";
+        endingOpen=true;
+    }
+}
+stay.addEventListener("click", endingShow);
