@@ -43,10 +43,10 @@ function setGame() {
 
         document.getElementById("board").appendChild(tile);
     }
-      //setInterval(setMole, 2500); // 1000 miliseconds = 1 second, every 1 second call setMole
-     // setInterval(setMole1, 2500);
-    //  setInterval(mole2heart, 3000); // 2000 miliseconds = 2 seconds, every 2 second call mole2HP
-    //  setInterval(mole5heart, 5000);
+      setInterval(setMole, 2500); // 1000 miliseconds = 1 second, every 1 second call setMole
+      setInterval(setMole1, 2500);
+      setInterval(mole2heart, 3000); // 2000 miliseconds = 2 seconds, every 2 second call mole2HP
+      setInterval(mole5heart, 5000);
 }
 
 //if the mole is on the tile after 2 sec it eat the wheat (hopefully works???)
