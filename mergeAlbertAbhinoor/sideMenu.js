@@ -48,7 +48,6 @@ function tutorialShow(){
 }
 tutorial.addEventListener("click", tutorialShow);
 function exitButton(){
-    var myDomain = 'http://127.0.0.1:5500';
-    window.location.href = myDomain + "/" + "/mergeAlbertAbhinoor/testTitle.html";
+    window.location.href = "./testTitle.html";
 }
 exit.addEventListener("click", exitButton);
