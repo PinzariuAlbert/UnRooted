@@ -1,0 +1,10 @@
+body{
+    background-image: url("/mergeAlbertAbhinoor/ActualDrawings/TitleScreen.png");
+    background-size: cover;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor; 
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+}

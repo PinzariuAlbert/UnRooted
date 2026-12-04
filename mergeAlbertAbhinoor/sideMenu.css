@@ -32,7 +32,7 @@
     position: absolute;
     top: 15%;
     left: 1%;
-    width: clamp(26vw, 1vw, 700px);
+    width: clamp(26vw, 26vw, 26px);
     aspect-ratio: 8/1;
     background-size: 100% 100%;
     background-image: url("/mergeAlbertAbhinoor/ActualDrawings/moneyBar.png");
@@ -82,7 +82,7 @@
 }
 
 .item button{
-    width: clamp(7vw, 0vw, 190px);
+    width: clamp(7vw, 7vw, 190px);
     aspect-ratio: 1/1;
     background-size: 100% 100%;
     background-image: url("/mergeAlbertAbhinoor/ActualDrawings/menuButton.png");
@@ -147,7 +147,7 @@
     top:2%;
     left : 15%;
     /*mess around with values some more || make it be adaptable*/
-    width: clamp(220px, 13vw, 190px);
+    width: clamp(220px, 220px, 220px);
     aspect-ratio: 190 / 70;
     height: auto;
     background-size: 100% 100%;
@@ -168,7 +168,7 @@
     transform: translateX(-150%);
     transition: transform 0.4s ease;
 }
-#arrow:hover, #items button:hover, .optionButton:hover{
+#arrow:hover, #items button:hover, .optionButton:hover, #storyButton:hover{
     filter: brightness(0.8);
 }
 /* ---------------------------------------------------ENDING------------------------------------------------ */
@@ -216,4 +216,33 @@
     align-items: flex-end;
 
     display: none;
+}
+/* ---------------------------------------------------------------------STORY--------------------------------------------------------- */
+#storyMenu{
+    position: absolute;
+    left: 25%;
+    bottom: 14%;
+    width: 55% ;
+    aspect-ratio: 1.5 / 1;
+    background-image: url("/mergeAlbertAbhinoor/ActualDrawings/storyMenu.png");
+    background-size: 100% 100%;
+    height: fit-content;
+    box-sizing: border-box;
+    display: flex;
+    
+    z-index: 5;
+}
+#storyButton{
+    position: absolute;
+    background-image: url("/mergeAlbertAbhinoor/ActualDrawings/storyStart.png");
+    left: 70%;
+    top: 80%;
+    width: 12vw;
+    aspect-ratio: 3/1;
+    background-size: 100% 100%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
 }

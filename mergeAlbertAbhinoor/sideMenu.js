@@ -4,6 +4,8 @@ const ending = document.getElementById("ending");
 const stay = document.getElementById("staybutton");
 const tutorial = document.getElementById("tutorial");
 const tutorialMenu = document.getElementById("tutorialMenu");
+const storyMenu = document.getElementById("storyMenu");
+const storyButton = document.getElementById("storyButton")
 const exit = document.getElementById("exit");
 let menuOpen = false;
 let endingOpen = false;
@@ -51,3 +53,7 @@ function exitButton(){
     window.location.href = "./testTitle.html";
 }
 exit.addEventListener("click", exitButton);
+function startButton(){
+    storyMenu.style.display = "none";
+}
+storyButton.addEventListener("click", startButton);
