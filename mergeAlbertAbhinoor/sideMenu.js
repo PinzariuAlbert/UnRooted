@@ -4,6 +4,7 @@ const ending = document.getElementById("ending");
 const stay = document.getElementById("staybutton");
 const tutorial = document.getElementById("tutorial");
 const tutorialMenu = document.getElementById("tutorialMenu");
+const exit = document.getElementById("exit");
 let menuOpen = false;
 let endingOpen = false;
 let tutorialOpen = false;
@@ -46,3 +47,8 @@ function tutorialShow(){
     }
 }
 tutorial.addEventListener("click", tutorialShow);
+function exitButton(){
+    var myDomain = 'http://127.0.0.1:5500';
+    window.location.href = myDomain + "/" + "/mergeAlbertAbhinoor/testTitle.html";
+}
+exit.addEventListener("click", exitButton);
