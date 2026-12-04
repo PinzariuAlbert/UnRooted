@@ -1,5 +1,5 @@
 UnRooted - Albert Abhinoor Manish
-https://unrooted-2.onrender.com/
+https://unrooted-2.onrender.com/Un-Rooted
 README.md file with project description:
 
     Game idea and objective
