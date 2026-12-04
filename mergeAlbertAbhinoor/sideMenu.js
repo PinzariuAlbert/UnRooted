@@ -2,8 +2,11 @@ const menu = document.getElementById("menu");
 const arrow = document.getElementById("arrow");
 const ending = document.getElementById("ending");
 const stay = document.getElementById("staybutton");
+const tutorial = document.getElementById("tutorial");
+const tutorialMenu = document.getElementById("tutorialMenu");
 let menuOpen = false;
 let endingOpen = false;
+let tutorialOpen = false;
 let ended = false;
 function openAnclose(){
     if(menuOpen){
@@ -21,6 +24,7 @@ arrow.addEventListener("click", openAnclose/*stop forgetting to not add ()*/);
 function endingShow(){
     if(!ended)
     if(endingOpen){
+        ending.style.transition = "transform 0.4s ease"
         ending.style.transform = "translateY(-150%) translateX(60%)";
         endingOpen=false;
         ended = true;
@@ -31,3 +35,14 @@ function endingShow(){
     }
 }
 stay.addEventListener("click", endingShow);
+function tutorialShow(){
+    if(tutorialOpen){
+        tutorialMenu.style.display = "none";
+        tutorialOpen=false;
+    }
+    else{
+        tutorialMenu.style.display = "block";
+        tutorialOpen=true;
+    }
+}
+tutorial.addEventListener("click", tutorialShow);
