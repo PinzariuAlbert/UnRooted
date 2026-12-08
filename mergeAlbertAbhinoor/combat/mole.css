@@ -90,3 +90,17 @@ body {
 .pesticide-cursor {
     cursor: url("/mergeAlbertAbhinoor/ActualDrawings/pesticide.png") 16 16, pointer;
 }
+
+.pesticide-dome {
+    position: absolute;
+    width: 115px;
+    height: 85px;
+    top: 30px;
+    left: 32px;
+    border-radius: 50% 50% 25% 25% / 75% 75% 25% 25%;
+    background: radial-gradient(circle at 50% 35%, rgba(120, 255, 120, 0.2), rgba(40, 210, 60, 0.45));
+    border: 3px solid rgba(110, 255, 110, 0.85);
+    box-shadow: 0 0 10px rgba(60, 220, 60, 0.6);
+    pointer-events: none;
+    z-index: 3;
+}

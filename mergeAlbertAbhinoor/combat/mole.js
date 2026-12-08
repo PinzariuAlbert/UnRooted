@@ -40,6 +40,7 @@ function setGame() {
         //dataset basically makes a custom tag in each element that we can use however we want. you can check it out with inspect in the web-page
         tile.dataset.watered="0";
         tile.dataset.fertilized="0";
+        tile.dataset.pesticide = "0";
 
         document.getElementById("board").appendChild(tile);
     }
@@ -72,6 +73,11 @@ function getRandomTile() {
 }
 
 function isTileOccupied(nun) {
+        let tile = document.getElementById(nun);
+    if (tile && parseInt(tile.dataset.pesticide) > 0) {
+        return true;
+    }
+
     return (currMoleTile && currMoleTile.id == nun) ||
     (currMole1Tile && currMole1Tile.id == nun) ||
     (currMole2Tile && currMole2Tile.id == nun) ||
@@ -153,6 +159,37 @@ function mole5heart() {
 }
 
 function selectTile() {
+    if (pesticideSelected && parseInt(money.innerHTML) >= 20 && parseInt(this.dataset.pesticide) <= 0) {
+        changeMoney(-20);
+        play_requested(use);
+        this.dataset.pesticide = "3";
+
+        if (!this.querySelector(".pesticide-dome")) {
+            let dome = document.createElement("span");
+            dome.className = "pesticide-dome";
+            this.appendChild(dome);
+        }
+
+        // scare away any mole already on this plot
+        this.querySelector(".mole")?.remove();
+        if (this == currMoleTile) currMoleTile = null;
+        if (this == currMole1Tile) currMole1Tile = null;
+        if (this == currMole2Tile) currMole2Tile = null;
+        if (this == currMole5Tile) currMole5Tile = null;
+        return;
+    }
+
+    // count down pesticide uses each time wheat is planted
+    if (seedSelected && parseInt(money.innerHTML) >= 15 && !this.querySelector(".wheat")) {
+        if (parseInt(this.dataset.pesticide) > 0) {
+            this.dataset.pesticide = parseInt(this.dataset.pesticide) - 1;
+            if (parseInt(this.dataset.pesticide) <= 0) {
+                this.querySelector(".pesticide-dome")?.remove();
+            }
+        }
+    }
+
+
     if (!hammerSelected) return;
 
 
