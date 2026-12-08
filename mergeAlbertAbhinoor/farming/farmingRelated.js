@@ -6,6 +6,13 @@ let waterSelected = false;
 let fertilizerSelected = false;
 let pesticideSelected = false;
 
+async function loadMoney() {
+    let response = await fetch("/getMoney");
+    let data = await response.json();
+    money.innerHTML = data.money + "$";
+    money_bar.style.width = data.money / 100 + "%";
+}
+loadMoney();
 //seed button added
 document.querySelector("#seed button").addEventListener("click", () => {
     seedSelected = !seedSelected;
@@ -65,15 +72,35 @@ document.querySelector("#pesticideitem button").addEventListener("click", () => 
     }
     document.body.classList.toggle("pesticide-cursor", pesticideSelected);
 });
-function changeMoney(value){
-    money.innerHTML=`${parseInt(money.innerHTML)+value}`+"$";
-    if(parseInt(money.innerHTML)>=10000){
-        endingShow();
+// function changeMoney(value){
+//     money.innerHTML=`${parseInt(money.innerHTML)+value}`+"$";
+//     if(parseInt(money.innerHTML)>=10000){
+//         endingShow();
+//     }
+//     else{
+//         money_bar.style.width = parseInt(money.innerHTML)/100 + "%";
+//     }
+// }
+async function changeMoney(amount) {
+    let response = await fetch("/changeMoney", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ amount: amount })
+    });
+    let data = await response.json();
+    if (data.success) {
+        money.innerHTML = data.money + "$";
+        money_bar.style.width = data.money / 100 + "%";
+        if (data.money >= 10000) {
+            endingShow();
+        }
+        return true;
     }
-    else{
-        money_bar.style.width = parseInt(money.innerHTML)/100 + "%";
-    }
+    return false;
 }
+
     // made the planting, watering, fertilizing all in one funtion... i dont know if that is better? i at least think its better to have only one event listener rather than 4
 function item_on_tile(){
     if(waterSelected){
