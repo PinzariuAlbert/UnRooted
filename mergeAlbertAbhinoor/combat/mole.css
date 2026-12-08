@@ -66,6 +66,18 @@ body {
     cursor: url("/mergeAlbertAbhinoor/ActualDrawings/hammer2.png") 16 16, pointer;
 }
 
+.hammer-cursor-2 {
+    cursor: url("/mergeAlbertAbhinoor/ActualDrawings/hammerUpgrade2.png") 16 16, pointer;
+}
+
+.hammer-cursor-3 {
+    cursor: url("/mergeAlbertAbhinoor/ActualDrawings/hammerUpgrade3.png") 16 16, pointer;
+}
+
+#hammer-label {
+    cursor: pointer;
+}
+
 .seed-cursor {
     cursor: url("/mergeAlbertAbhinoor/ActualDrawings/wheat/wheat1.png") 16 16, pointer;
 }

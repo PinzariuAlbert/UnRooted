@@ -165,15 +165,28 @@ function selectTile() {
         currMole1Tile = null;
     }
     else if (this == currMole2Tile) {
-        mole2HP--;
+        if (hammerLevel >= 2) {
+            mole2HP = 0;
+        } else {
+            mole2HP--;
+        }
         if (mole2HP <= 0) {
             currMole2Tile.querySelector(".mole")?.remove();
             currMole2Tile = null;
         }
     }
     else if (this == currMole5Tile) {
-        mole5HP--;
-        if (mole5HP <=0) {
+        if (hammerLevel >= 3) {
+            mole5HP = 0;
+        }
+        else if (hammerLevel == 2) {
+            mole5HP -= 2;
+        }
+        else {
+            mole5HP--;
+        }
+
+        if (mole5HP <= 0) {
             currMole5Tile.querySelector(".mole")?.remove();
             currMole5Tile = null;
         }
