@@ -4,9 +4,7 @@ app = Flask(__name__, static_folder='.', static_url_path='')
 
 @app.route('/Un-Rooted')
 def index():
-  with open('money.json', 'w') as file:
-    json.dump({'money': 60}, file)
-  return send_from_directory('.', 'merge.html')
+  return send_from_directory('.', 'testTitle.html')
 
 @app.route('/mergeAlbertAbhinoor/<path:filename>')
 def fix_old_paths(filename):
@@ -14,6 +12,8 @@ def fix_old_paths(filename):
 
 @app.route("/getMoney")
 def getMoney():
+  with open('money.json', 'w') as file:
+    json.dump({'money': 60}, file)
   with open("money.json", "r") as file:
     data = json.load(file)
   return Response(json.dumps(data), mimetype="application/json")
@@ -23,7 +23,7 @@ def changeMoney():
   with open("money.json", "r") as file:
     data = json.load(file)
   amount = request.json["amount"]
-  if (data["money"]+amount)>0:
+  if (data["money"]+amount)>=0:
     data["money"] += amount
     with open("money.json", "w") as file:
       json.dump(data, file)
