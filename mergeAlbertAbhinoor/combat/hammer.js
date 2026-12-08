@@ -1,5 +1,4 @@
 let hammerLevel = 1;
-let hammerDamage = 1;
 let hammerCost = 50;
 
 const hammerLabel = document.getElementById("hammer-label");
@@ -45,13 +44,11 @@ hammerLabel.addEventListener("click", () => {
         hammerLevel++;
 
         if (hammerLevel == 2) {
-            hammerDamage = 2;
             hammerCost = 100;
             hammerIcon.src = "/mergeAlbertAbhinoor/ActualDrawings/hammerUpgrade2.png";
             hammerLabel.innerHTML = "upgrade: 100$";
         }
         else if (hammerLevel == 3) {
-            hammerDamage = 5;
             hammerIcon.src = "/mergeAlbertAbhinoor/ActualDrawings/hammerUpgrade3.png";
             hammerLabel.innerHTML = "MAX";
         }
