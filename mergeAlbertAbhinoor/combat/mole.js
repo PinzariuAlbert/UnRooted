@@ -200,6 +200,7 @@ function selectTile() {
     else if (this == currMole1Tile) {
         currMole1Tile.querySelector(".mole")?.remove();
         currMole1Tile = null;
+        changeMoney(100);
     }
     else if (this == currMole2Tile) {
         if (hammerLevel >= 2) {
