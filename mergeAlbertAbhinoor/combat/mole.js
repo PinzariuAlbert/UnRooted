@@ -20,7 +20,7 @@ document.querySelector("#hammeritem button").addEventListener("click", () => {
         document.body.classList.remove("pesticide-cursor");
         document.body.classList.remove("fertilizer-cursor");
     }
-    document.body.classList.toggle("hammer-cursor", hammerSelected);
+    updateHammerCursor();
 });
 
 
@@ -33,7 +33,7 @@ function setGame() {
         //<div id="0-14"></div>
         let tile = document.createElement("div");
         tile.id = i.toString();
-        tile.addEventListener("click", selectTile);
+        tile.addEventListener("click", selectTile, true);
         tile.addEventListener("click",item_on_tile);
 
         //this is how i think we should store how many more times the tile will stay watered/fertilized/etc
