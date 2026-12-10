@@ -203,15 +203,18 @@ function selectTile() {
 
 
     if (this == currMoleTile) {
+        play_requested(hit);
         currMoleTile.querySelector(".mole")?.remove();
         currMoleTile = null;
     }
     else if (this == currMole1Tile) {
+        play_requested(hit);
         currMole1Tile.querySelector(".mole")?.remove();
         currMole1Tile = null;
         changeMoney(100);
     }
     else if (this == currMole2Tile) {
+        play_requested(hit);
         if (hammerLevel >= 2) {
             mole2HP = 0;
         } else {
@@ -223,6 +226,7 @@ function selectTile() {
         }
     }
     else if (this == currMole5Tile) {
+        play_requested(hit);
         if (hammerLevel >= 3) {
             mole5HP = 0;
         }
