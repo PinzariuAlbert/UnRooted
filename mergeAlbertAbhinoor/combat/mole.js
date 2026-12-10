@@ -29,8 +29,8 @@ window.onload = function() {
 }
 function setGame() {
     //set up the grid in html
-    for (let i = 0; i < 21; i++) { //i goes from 0 to 14, stops at 15
-        //<div id="0-14"></div>
+    for (let i = 0; i < 21; i++) { //i goes from 0 to 20, stops at 21
+        //<div id="0-20"></div>
         let tile = document.createElement("div");
         tile.id = i.toString();
         tile.addEventListener("click", selectTile, true);
@@ -67,7 +67,7 @@ function eatwheat(tile, moleElement) {
 }
 
 function getRandomTile() {
-    //math.random --> 0-1 --> (0-1) * 15 = (0-15) --> round down to (0-14) integers
+    //math.random --> 0-1 --> (0-1) * 21 = (0-21) --> round down to (0-20) integers
     let num = Math.floor(Math.random() * 21);
     return num.toString();
 }
@@ -118,6 +118,15 @@ function setMole1() {
     currMole1Tile = document.getElementById(num);
     currMole1Tile.appendChild(mole1);
     eatwheat(currMole1Tile, mole1);
+
+    // golden mole disappears after 2.5 seconds if not whacked
+    setTimeout(() => {
+        if (currMole1Tile && currMole1Tile.contains(mole1)) {
+            mole1.remove();
+            currMole1Tile = null;
+        }
+    }, 2500);
+
 }
 
 function mole2heart() {
