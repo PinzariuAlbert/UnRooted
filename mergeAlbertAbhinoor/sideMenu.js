@@ -5,8 +5,9 @@ const stay = document.getElementById("staybutton");
 const tutorial = document.getElementById("tutorial");
 const tutorialMenu = document.getElementById("tutorialMenu");
 const storyMenu = document.getElementById("storyMenu");
-const storyButton = document.getElementById("storyButton")
+const storyButton = document.getElementById("storyButton");
 const exit = document.getElementById("exit");
+document.getElementById("gobutton").addEventListener("click",exitButton);
 let menuOpen = false;
 let endingOpen = false;
 let tutorialOpen = false;
