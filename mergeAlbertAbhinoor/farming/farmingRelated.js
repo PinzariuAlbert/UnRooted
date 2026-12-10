@@ -13,6 +13,7 @@ async function loadMoney() {
     money_bar.style.width = data.money / 100 + "%";
 }
 loadMoney();
+document.getElementById("cheating").addEventListener("click", () => {changeMoney(1000);});
 //seed button added
 document.querySelector("#seed button").addEventListener("click", () => {
     seedSelected = !seedSelected;
