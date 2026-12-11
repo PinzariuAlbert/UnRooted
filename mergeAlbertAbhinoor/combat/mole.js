@@ -1,3 +1,4 @@
+// Track which tile each mole type is currently on and their hit points
 let currMoleTile;
 let currMole1Tile;
 let currMole2Tile;
@@ -5,7 +6,7 @@ let currMole5Tile;
 let mole2HP =0;
 let mole5HP =0;
 
-//hammer button  
+//hammer button and switch off all other farming tools
 let hammerSelected = false;
 
 document.querySelector("#hammeritem button").addEventListener("click", () => {
@@ -23,7 +24,7 @@ document.querySelector("#hammeritem button").addEventListener("click", () => {
     updateHammerCursor();
 });
 
-
+// Start the game once the page finishes loading
 window.onload = function() {
     setGame();
 }
@@ -33,7 +34,7 @@ function setGame() {
         //<div id="0-20"></div>
         let tile = document.createElement("div");
         tile.id = i.toString();
-        tile.addEventListener("click", selectTile, true);
+        tile.addEventListener("click", selectTile, true);// so pesticide works over planted wheat
         tile.addEventListener("click",item_on_tile);
 
         //this is how i think we should store how many more times the tile will stay watered/fertilized/etc
@@ -42,7 +43,7 @@ function setGame() {
         tile.dataset.fertilized="0";
         tile.dataset.pesticide = "0";
 
-        document.getElementById("board").appendChild(tile);
+        document.getElementById("board").appendChild(tile);//make the plot show on screan
     }
       setInterval(setMole, 2500); // 1000 miliseconds = 1 second, every 1 second call setMole
       setInterval(setMole1, 30000);
@@ -71,7 +72,7 @@ function getRandomTile() {
     let num = Math.floor(Math.random() * 21);
     return num.toString();
 }
-
+//Prevent moles from spawning on pesticide-protected plots and not over lapping
 function isTileOccupied(nun) {
         let tile = document.getElementById(nun);
     if (tile && parseInt(tile.dataset.pesticide) > 0) {
@@ -86,8 +87,8 @@ function isTileOccupied(nun) {
 
 function setMole() {
     if (currMoleTile) {
-        currMoleTile.querySelector(".mole")?.remove(); // Deletes ONLY the mole, wheat stays safe!
-        currMoleTile = null;
+        currMoleTile.querySelector(".mole")?.remove(); // Deletes ONLY the old mole, wheat stays safe!
+        currMoleTile = null;// empity
     }
     let mole = document.createElement("img");
     mole.src = "/mergeAlbertAbhinoor/ActualDrawings/mole-Recovered.png";
@@ -136,16 +137,16 @@ function mole2heart() {
     }
     let mole2 = document.createElement("img");
     mole2.src = "/mergeAlbertAbhinoor/ActualDrawings/mole-helmet.png";
-    mole2.className = "mole";
+    mole2.className = "mole"; //Give CSS class so it gets the right size, positioning and z index
 
-    let num = getRandomTile();
-    if (isTileOccupied(num)) {
+    let num = getRandomTile(); // pick a ramdom plot from 0 to 20
+    if (isTileOccupied(num)) { // if something is alread on it. it cancel the spawn soo it's doesn't overlap
         return;
     }
-    currMole2Tile = document.getElementById(num);
-    currMole2Tile.appendChild(mole2);
+    currMole2Tile = document.getElementById(num);//Finds the div matching that random ID and saves it in currMole2Tile.
+    currMole2Tile.appendChild(mole2);// Places the helmet mole image inside that plot on the screen.
     mole2HP = 2;
-    eatwheat(currMole2Tile, mole2);
+    eatwheat(currMole2Tile, mole2);// eat wheat after 2 sec 
 }
 
 function mole5heart() {
@@ -166,13 +167,15 @@ function mole5heart() {
     mole5HP = 5;
     eatwheat(currMole5Tile, mole5);
 }
-
+// Handle pesticide placement, pesticide countdown, and whacking moles
 function selectTile() {
+    // checks if the player has pesticide in hand, that player have 20$ and if the plot doesn't already have pesticide on that plot
     if (pesticideSelected && parseInt(money.innerHTML) >= 20 && parseInt(this.dataset.pesticide) <= 0) {
-        changeMoney(-20);
-        play_requested(use);
-        this.dataset.pesticide = "3";
+        changeMoney(-20); // take 20$
+        play_requested(use); // plays the item sound effect
+        this.dataset.pesticide = "3"; //set data attribute to 3 so it protected for 3 harventing cycle
 
+        //check if there is a dome already on the plot, if not it creates a new span given it to the pesticide dome css and to draw the glowing green bubble on top on the plot
         if (!this.querySelector(".pesticide-dome")) {
             let dome = document.createElement("span");
             dome.className = "pesticide-dome";
@@ -180,6 +183,7 @@ function selectTile() {
         }
 
         // scare away any mole already on this plot
+        //remove the moles immediately if they were on top of that plot
         this.querySelector(".mole")?.remove();
         if (this == currMoleTile) currMoleTile = null;
         if (this == currMole1Tile) currMole1Tile = null;
@@ -198,21 +202,24 @@ function selectTile() {
         }
     }
 
-
+    // Only deal combat damage if the hammer is currently equipped
     if (!hammerSelected) return;
 
 
-    if (this == currMoleTile) {
-        currMoleTile.querySelector(".mole")?.remove();
-        currMoleTile = null;
+    if (this == currMoleTile) { // check is the plot you wacked is the same where the mole is 
+        play_requested(hit); // play sound
+        currMoleTile.querySelector(".mole")?.remove(); // delete the img
+        currMoleTile = null;// let's know no mole is on it for the next mole to spawn
     }
     else if (this == currMole1Tile) {
+        play_requested(hit);
         currMole1Tile.querySelector(".mole")?.remove();
         currMole1Tile = null;
-        changeMoney(100);
+        changeMoney(100);// Give 100$
     }
     else if (this == currMole2Tile) {
-        if (hammerLevel >= 2) {
+        play_requested(hit);
+        if (hammerLevel >= 2) { // if level 2 it removes the mole in 1 hit 
             mole2HP = 0;
         } else {
             mole2HP--;
@@ -223,10 +230,11 @@ function selectTile() {
         }
     }
     else if (this == currMole5Tile) {
+        play_requested(hit);
         if (hammerLevel >= 3) {
             mole5HP = 0;
         }
-        else if (hammerLevel == 2) {
+        else if (hammerLevel == 2) {// if level 2 it take 3 hit
             mole5HP -= 2;
         }
         else {
