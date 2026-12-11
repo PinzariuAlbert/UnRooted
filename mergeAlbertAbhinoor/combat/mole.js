@@ -87,8 +87,8 @@ function isTileOccupied(nun) {
 
 function setMole() {
     if (currMoleTile) {
-        currMoleTile.querySelector(".mole")?.remove(); // Deletes ONLY the mole, wheat stays safe!
-        currMoleTile = null;
+        currMoleTile.querySelector(".mole")?.remove(); // Deletes ONLY the old mole, wheat stays safe!
+        currMoleTile = null;// empity
     }
     let mole = document.createElement("img");
     mole.src = "/mergeAlbertAbhinoor/ActualDrawings/mole-Recovered.png";
