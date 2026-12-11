@@ -93,7 +93,7 @@ async function changeMoney(amount) {
     let data = await response.json();
     if (data.success) {
         money.innerHTML = data.money + "$";
-        money_bar.style.width = data.money / 100 + "%";
+        money_bar.style.width = data.money /135 + "%";
         if (data.money >= 10000) {
             endingShow();
         }
